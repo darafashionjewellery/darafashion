@@ -60,8 +60,8 @@ export default function CartPage() {
           </Link>
         </div>
 
-        <aside className="h-fit rounded-card bg-cream-light p-6 lg:sticky lg:top-36" aria-label="Price details">
-          <h2 className="mb-4 text-2xl">Price Details</h2>
+        <aside className="h-fit rounded-card bg-cream-light p-6 lg:sticky lg:top-36" aria-label="">
+          <h2 className="mb-4 text-2xl"></h2>
           <TotalsTable totals={totals} shippingLabel={totals.shippingMethod.label} />
           <p className="mt-2 text-xs text-muted">Shipping method can be changed at checkout.</p>
           <button onClick={checkout} disabled={totals.hasIssues} className="btn-primary mt-6 w-full">
