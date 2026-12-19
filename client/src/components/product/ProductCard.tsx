@@ -3,7 +3,7 @@ import { Eye, Heart } from 'lucide-react'
 import type { Product } from '../../types'
 import { useWishlist } from '../../context/WishlistContext'
 import { useQuickView } from './QuickView'
-import { Rating } from '../ui/Elements'
+import { Price, Rating } from '../ui/Elements'
 import { SmartImage } from '../ui/Images'
 import { cn } from '../../lib/utils'
 
@@ -61,8 +61,7 @@ export function ProductCard({ product, showCategory = false }: { product: Produc
           </Link>
         </h3>
         {product.ratingCount > 0 && <Rating value={product.ratingAverage} count={product.ratingCount} />}
-          {/* price */}
-        {/* <Price price={product.price} compareAtPrice={product.compareAtPrice} discountPercent={product.discountPercent} size="sm" /> */}
+        <Price price={product.price} compareAtPrice={product.compareAtPrice} discountPercent={product.discountPercent} size="sm" />
         {product.hasVariants && product.variants.some((v) => v.swatch) && (
           <div className="mt-1 flex gap-1.5" aria-label="Available finishes">
             {product.variants.map((v) => (
