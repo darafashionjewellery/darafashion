@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ArrowUp, Eye, EyeOff, Link2, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { adminApi } from '../../services/admin'
@@ -277,6 +277,7 @@ function ProductForm({ product, categories, collections }: { product?: AdminProd
   const [form, setForm] = useState<FormState>(() => toForm(product))
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const savingRef = useRef(false)
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }))
   const field = (key: keyof FormState) => ({
@@ -294,21 +295,24 @@ function ProductForm({ product, categories, collections }: { product?: AdminProd
     e.preventDefault()
     const problem = validateForm(form)
     if (problem) return setError(problem)
+    // Ref guard: blocks a second click even before the disabled button re-renders.
+    if (savingRef.current) return
+    savingRef.current = true
     setSaving(true)
     setError(null)
     try {
       const body = toInput(form)
-      if (product) {
-        await adminApi.updateProduct(product.id, body)
-        toast.success('Product saved')
-      } else {
-        const created = await adminApi.createProduct(body)
-        toast.success('Product created')
-        navigate(`/admin/products/${created.id}`, { replace: true })
-      }
+      if (product) await adminApi.updateProduct(product.id, body)
+      else await adminApi.createProduct(body)
+      // Only after the server confirmed the save: close the form and go back to the list (which reloads).
+      toast.success(product ? 'Product updated' : 'Product created')
+      navigate('/admin/products', { replace: true })
     } catch (err) {
-      setError(errorMessage(err))
-    } finally {
+      // Stay on the form with everything the admin entered, and show why it failed.
+      const message = errorMessage(err)
+      setError(message)
+      toast.error(message)
+      savingRef.current = false
       setSaving(false)
     }
   }

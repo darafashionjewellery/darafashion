@@ -98,7 +98,7 @@ export function CollectionsIndexPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((c) => (
               <Link key={c.slug} to={c.to} className="group relative overflow-hidden rounded-card">
-                <SmartImage src={c.image} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <SmartImage src={c.image} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-6 pt-16">
                   <p className="font-serif text-3xl font-semibold text-white">{c.name}</p>
                   <p className="text-sm text-white/85">{c.tagline}</p>
@@ -120,7 +120,7 @@ export function OccasionsIndexPage() {
       <div className="container-page grid grid-cols-2 gap-4 py-12 sm:gap-6 lg:grid-cols-5">
         {OCCASIONS.map((o) => (
           <Link key={o.slug} to={`/occasions/${o.slug}`} className="group relative overflow-hidden rounded-card">
-            <SmartImage src={o.image} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <SmartImage src={o.image} alt="" sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-4 pt-12">
               <p className="font-serif text-2xl font-semibold text-white">{o.label}</p>
               <p className="text-xs text-white/85">{o.description}</p>

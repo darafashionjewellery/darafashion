@@ -7,7 +7,7 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
   fileFilter: (_req, file, cb) =>
-    ALLOWED_TYPES.includes(file.mimetype) ? cb(null, true) : cb(ApiError.badRequest('Only JPG, PNG, WebP, GIF or AVIF images can be uploaded.')),
+    ALLOWED_TYPES.includes(file.mimetype) ? cb(null, true) : cb(ApiError.badRequest('Only JPG, PNG or WebP images can be uploaded.')),
 });
 
 /** Parses a single "file" field and turns multer errors into friendly API errors. */

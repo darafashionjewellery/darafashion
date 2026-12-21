@@ -11,7 +11,8 @@
     "seed": "node src/seed/seed.js",
     "check": "node --check src/server.js && node scripts/check-syntax.js",
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
-    "seed:catalog": "node src/seed/seed.js --catalog-only"
+    "seed:catalog": "node src/seed/seed.js --catalog-only",
+    "images:cleanup": "node scripts/cleanup-images.js"
   },
   "engines": {
     "node": ">=20"

@@ -18,7 +18,7 @@ import { ProductGrid } from '../product/ProductCard'
 export function HeroBanner() {
   return (
     <section className="relative overflow-hidden bg-ink">
-      <SmartImage src={assets.banners.hero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-[35%_top] md:object-left-top" />
+      <SmartImage priority src={assets.banners.hero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-[35%_top] md:object-left-top" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 via-45% to-transparent to-70% md:bg-gradient-to-l md:from-black/40 md:via-transparent md:via-50% md:to-transparent" aria-hidden />
       <div className="container-page relative flex min-h-[560px] items-end justify-center pt-16 pb-10 md:min-h-[600px] md:items-center md:justify-end md:py-16">
         <div className="max-w-md text-center text-white">
@@ -44,7 +44,7 @@ export function ShopByCategory() {
           : categories.map((c) => (
               <Link key={c.slug} to={`/category/${c.slug}`} className="group flex flex-col items-center text-center">
                 <span className="block w-full overflow-hidden rounded-full border-4 border-cream-light shadow-card transition-shadow group-hover:shadow-lift">
-                  <SmartImage src={c.image} alt="" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <SmartImage src={c.image} alt="" sizes="(min-width: 640px) 25vw, 50vw" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </span>
                 <span className="mt-3 font-serif text-xl font-semibold group-hover:text-brand-dark">{c.navLabel}</span>
               </Link>
@@ -112,7 +112,7 @@ export function CollectionBanner({ slug, fallbackTitle, fallbackText, variant }:
               Explore Collection
             </Link>
           </div>
-          <SmartImage src={assets.banners.bridal} alt="" aria-hidden className="h-96 w-full object-cover object-[center_30%] md:h-[520px]" />
+          <SmartImage src={assets.banners.bridal} alt="" sizes="(min-width: 768px) 50vw, 100vw" aria-hidden className="h-96 w-full object-cover object-[center_30%] md:h-[520px]" />
         </div>
       </section>
     )
@@ -136,7 +136,7 @@ export function CollectionBanner({ slug, fallbackTitle, fallbackText, variant }:
               </Link>
             </div>
           </div>
-          <SmartImage src={c?.image || collectionBanner(slug)} alt="" aria-hidden className="h-72 w-full object-cover object-[center_80%] md:order-first md:h-[520px]" />
+          <SmartImage src={c?.image || collectionBanner(slug)} alt="" sizes="(min-width: 768px) 50vw, 100vw" aria-hidden className="h-72 w-full object-cover object-[center_80%] md:order-first md:h-[520px]" />
         </div>
       </div>
     </section>
@@ -151,7 +151,7 @@ export function ShopByOccasion() {
         <div className="scrollbar-none -mx-4 flex snap-x gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-5 sm:px-0">
           {OCCASIONS.map((o) => (
             <Link key={o.slug} to={`/occasions/${o.slug}`} className="group relative w-[60%] shrink-0 snap-start overflow-hidden rounded-card sm:w-auto">
-              <SmartImage src={o.image} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <SmartImage src={o.image} alt="" sizes="(min-width: 640px) 20vw, 70vw" className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-4 pt-12">
                 <p className="font-serif text-2xl font-semibold text-white">{o.label}</p>
                 <p className="text-xs text-white/85">{o.description}</p>

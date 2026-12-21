@@ -10,6 +10,8 @@ process.env.RAZORPAY_KEY_ID = 'rzp_test_dummy';
 process.env.RAZORPAY_KEY_SECRET = 'test_key_secret';
 process.env.RAZORPAY_WEBHOOK_SECRET = 'test_webhook_secret';
 process.env.ADMIN_EMAILS = 'admin@example.com';
+// Uploads go to a throwaway folder, never the real server/uploads.
+process.env.UPLOAD_DIR = (await import('node:fs')).mkdtempSync((await import('node:path')).join((await import('node:os')).tmpdir(), 'dara-uploads-'));
 
 const { MongoMemoryServer } = await import('mongodb-memory-server');
 const mongoose = (await import('mongoose')).default;
@@ -429,6 +431,66 @@ describe('reviews, forms and admin', () => {
     const { rm } = await import('node:fs/promises');
     const { UPLOAD_DIR } = await import('../src/services/upload.service.js');
     await rm(`${UPLOAD_DIR}/${res.body.url.replace('/uploads/', '')}`, { force: true });
+  });
+
+  test('product images: kept on plain edits, old file deleted on replace and on product delete, never before a save succeeds', async () => {
+    const { agent: admin } = await login('admin@example.com');
+    const { existsSync } = await import('node:fs');
+    const { UPLOAD_DIR } = await import('../src/services/upload.service.js');
+    const onDisk = (url) => existsSync(`${UPLOAD_DIR}/${url.replace('/uploads/', '')}`);
+    const sharp = (await import('sharp')).default;
+    const png = await sharp({ create: { width: 800, height: 1000, channels: 3, background: '#c2185b' } }).png().toBuffer();
+    const upload = async (name) => (await admin.post('/api/admin/uploads?folder=products').attach('file', png, name).expect(201)).body.url;
+
+    const { body: cats } = await admin.get('/api/admin/categories').expect(200);
+    const category = cats.items[0]._id;
+
+    // 1. Add a product: the uploaded image is stored and served.
+    const first = await upload('peacock.png');
+    const { body: created } = await admin
+      .post('/api/admin/products')
+      .send({ name: 'Image Test Choker', sku: 'IMG-TEST-1', category, price: 1000, images: [first, '/assets/placeholders/products/necklaces-1.svg'] })
+      .expect(201);
+    const id = created.product.id;
+    assert.ok(onDisk(first));
+    await request(app).get(first).expect(200);
+
+    // 4. Update without touching images: the image stays.
+    await admin.patch(`/api/admin/products/${id}`).send({ price: 1200 }).expect(200);
+    assert.ok(onDisk(first));
+
+    // 8. Database failure (duplicate SKU): the save is rejected and the existing image is kept.
+    const replacement = await upload('peacock-new.png');
+    const other = await Product.findOne({ _id: { $ne: id } });
+    const failed = await admin.patch(`/api/admin/products/${id}`).send({ sku: other.sku, images: [replacement] });
+    assert.ok(failed.status >= 400);
+    assert.ok(onDisk(first), 'old image kept when the save fails');
+    assert.deepEqual((await Product.findById(id)).images[0], first);
+
+    // 7. Upload failure: nothing changes.
+    await admin.post('/api/admin/uploads?folder=products').attach('file', Buffer.from('GIF89a broken'), { filename: 'x.gif', contentType: 'image/gif' }).expect(400);
+    assert.ok(onDisk(first));
+
+    // Inline Base64 / temporary browser URLs are never stored.
+    await admin.patch(`/api/admin/products/${id}`).send({ images: ['data:image/png;base64,AAAA'] }).expect(400);
+    await admin.patch(`/api/admin/products/${id}`).send({ images: ['blob:http://localhost/abc'] }).expect(400);
+
+    // 5. Replace the image: new one is saved, old file is deleted, static /assets image is left alone.
+    const { body: updated } = await admin.patch(`/api/admin/products/${id}`).send({ images: [replacement] }).expect(200);
+    assert.deepEqual(updated.product.images, [replacement]);
+    assert.ok(onDisk(replacement));
+    assert.ok(!onDisk(first), 'replaced image deleted');
+
+    // An image another product also uses is not deleted with this one.
+    const shared = await upload('shared.png');
+    await admin.patch(`/api/admin/products/${id}`).send({ images: [replacement, shared] }).expect(200);
+    await admin.patch(`/api/admin/products/${other.id}`).send({ images: [...other.images, shared] }).expect(200);
+
+    // 6. Delete the product: record and its own image go, the shared image stays.
+    await admin.delete(`/api/admin/products/${id}`).expect(200);
+    assert.equal(await Product.exists({ _id: id }), null);
+    assert.ok(!onDisk(replacement), 'product image deleted with the product');
+    assert.ok(onDisk(shared), 'image still used by another product is kept');
   });
 
   test('non-admins cannot use admin APIs', async () => {

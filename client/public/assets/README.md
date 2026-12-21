@@ -19,3 +19,8 @@ Prefer `.webp` (or optimised `.jpg`) and keep product photos under ~250 KB each.
 - Category and collection images → stored in MongoDB (`image`, `bannerImage`). Update them in
   `server/src/seed/data.js` and run `npm run seed`, or use the admin API.
 - Product images → stored on each product in MongoDB (`images: [...]`, plus optional per-variant `images`).
+
+After adding or replacing any image in banners/, categories/, occasions/, collections/ or products/,
+run `npm run optimize:images` (needs `npm install` in server/ for sharp). It keeps your original file and
+creates small WebP versions (name-480.webp … name-1920.webp) that the site serves automatically,
+sized for mobile, tablet and desktop.

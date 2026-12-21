@@ -3,6 +3,7 @@ import { ApiError } from '../utils/ApiError.js';
 import { slugify, escapeRegex } from '../utils/text.js';
 import { serializeOrder } from '../services/serializers.js';
 import { cancelOrder } from '../services/order.service.js';
+import { entityImages, productImages, releaseImages, removedImages } from '../services/image.service.js';
 
 const page = (req) => {
   const p = Math.max(1, Number(req.query.page) || 1);
@@ -99,8 +100,13 @@ export async function adminCreateProduct(req, res) {
 export async function adminUpdateProduct(req, res) {
   const body = { ...req.valid.body };
   if (body.slug) body.slug = slugify(body.slug);
+  const before = await Product.findById(req.valid.params.id, 'images variants.images').lean();
+  if (!before) throw ApiError.notFound('Product not found');
+  // If this update fails, nothing below runs and the existing images are untouched.
   const product = await Product.findByIdAndUpdate(req.valid.params.id, body, { returnDocument: 'after', runValidators: true }).populate('category', 'name slug');
   if (!product) throw ApiError.notFound('Product not found');
+  // Only after the new image references are saved: delete files this product no longer uses.
+  await releaseImages(removedImages(productImages(before), productImages(product)));
   res.json({ product: adminProduct(product) });
 }
 
@@ -117,6 +123,8 @@ export async function adminDeleteProduct(req, res) {
     Wishlist.updateMany({}, { $pull: { products: product._id } }),
     Cart.updateMany({}, { $pull: { items: { product: product._id } } }),
   ]);
+  // Delete its uploaded image files (kept only if another product or a past order still shows them).
+  await releaseImages(productImages(product));
   res.json({ message: `"${product.name}" was deleted` });
 }
 
@@ -146,8 +154,11 @@ const crud = (Model, fields, { beforeDelete, afterDelete } = {}) => ({
   update: async (req, res) => {
     const data = pick(req.body, fields);
     if (data.slug) data.slug = slugify(data.slug);
+    const before = await Model.findById(req.valid.params.id).lean();
+    if (!before) throw ApiError.notFound();
     const item = await Model.findByIdAndUpdate(req.valid.params.id, data, { returnDocument: 'after', runValidators: true });
     if (!item) throw ApiError.notFound();
+    await releaseImages(removedImages(entityImages(before), entityImages(item)));
     res.json({ item });
   },
   remove: async (req, res) => {
@@ -156,6 +167,7 @@ const crud = (Model, fields, { beforeDelete, afterDelete } = {}) => ({
     if (beforeDelete) await beforeDelete(item);
     await item.deleteOne();
     if (afterDelete) await afterDelete(item);
+    await releaseImages(entityImages(item));
     res.json({ message: `"${item.name}" was deleted` });
   },
 });

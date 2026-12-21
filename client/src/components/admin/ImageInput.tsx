@@ -6,7 +6,7 @@ import { SmartImage } from '../ui/Images'
 import { Spinner } from '../ui/States'
 import { cn } from '../../lib/utils'
 
-const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/avif'
+const ACCEPT = 'image/jpeg,image/png,image/webp'
 
 /** Uploads a file and returns its URL, or throws a readable error. */
 export async function uploadFile(file: File, folder: UploadFolder) {

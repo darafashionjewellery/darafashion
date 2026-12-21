@@ -20,7 +20,7 @@ export function AboutPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-cream">
-        <SmartImage src={assets.banners.about} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-right" />
+        <SmartImage priority src={assets.banners.about} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-right" />
         <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-transparent" aria-hidden />
         <div className="container-page relative py-20">
           <p className="eyebrow">Our Story</p>

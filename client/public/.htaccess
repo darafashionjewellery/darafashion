@@ -1,3 +1,11 @@
+# Always serve over HTTPS (images included)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
 # Send page addresses to the React app so refreshes, direct links and the 404 page work
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -5,4 +13,31 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
+</IfModule>
+
+# Compression for text files (LiteSpeed on Hostinger adds Brotli automatically when the browser supports it).
+# Images are already compressed, so they are not compressed again.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+</IfModule>
+
+# Browser caching
+<IfModule mod_headers.c>
+  # Built JS/CSS have a content hash in their names: cache for a year
+  <FilesMatch "^.+-[A-Za-z0-9_-]{8,}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images and fonts: cache for 30 days (replacing an image means a new deploy; give it a new name to update instantly)
+  <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # The page itself must always be fresh so new deploys show up
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

@@ -1,0 +1,177 @@
+{
+  "/assets/banners/bestsellers.png": {
+    "w": 846,
+    "h": 1024,
+    "widths": [
+      480,
+      800,
+      846
+    ]
+  },
+  "/assets/banners/bridal.png": {
+    "w": 3192,
+    "h": 1312,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/bridal.webp": {
+    "w": 1400,
+    "h": 1751,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ]
+  },
+  "/assets/banners/category.png": {
+    "w": 3200,
+    "h": 1312,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/everyday.png": {
+    "w": 3192,
+    "h": 1312,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/festive.webp": {
+    "w": 576,
+    "h": 1024,
+    "widths": [
+      480,
+      576
+    ]
+  },
+  "/assets/banners/Gemini_Generated_Image_p82nwbp82nwbp82n.png": {
+    "w": 3344,
+    "h": 1280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/hero-saree.webp": {
+    "w": 2400,
+    "h": 982,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/hero.png": {
+    "w": 3200,
+    "h": 1312,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/hero.webp": {
+    "w": 2400,
+    "h": 984,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/hero1.png": {
+    "w": 3200,
+    "h": 1312,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/banners/newarrial.png": {
+    "w": 735,
+    "h": 1103,
+    "widths": [
+      480,
+      735
+    ]
+  },
+  "/assets/banners/wedding.png": {
+    "w": 1024,
+    "h": 420,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/assets/categories/earrings.png": {
+    "w": 2600,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/assets/occasions/daily.png": {
+    "w": 720,
+    "h": 1280,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "/assets/occasions/festive.png": {
+    "w": 736,
+    "h": 1104,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "/assets/occasions/gift.png": {
+    "w": 730,
+    "h": 1024,
+    "widths": [
+      480,
+      730
+    ]
+  },
+  "/assets/occasions/party.png": {
+    "w": 736,
+    "h": 1308,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "/assets/occasions/wedding.png": {
+    "w": 976,
+    "h": 1200,
+    "widths": [
+      480,
+      800,
+      976
+    ]
+  }
+}

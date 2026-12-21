@@ -48,6 +48,7 @@ export function ImageGallery({ images, alt, compact = false }: { images: string[
           onClick={() => setLightbox(true)}
         >
           <SmartImage
+            priority
             src={current}
             alt={`${alt} — image ${index + 1} of ${list.length}`}
             className="aspect-[4/5] w-full object-cover transition-transform duration-200"

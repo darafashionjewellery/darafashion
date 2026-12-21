@@ -130,7 +130,7 @@ export function ListingPage({ title, subtitle, scope = {}, banner, breadcrumbs, 
     <div>
       {banner ? (
         <section className="relative overflow-hidden bg-cream">
-          <SmartImage src={banner} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-right" />
+          <SmartImage priority src={banner} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-right" />
           <div className="absolute inset-0 bg-gradient-to-r from-cream/80 via-cream/50 to-transparent" aria-hidden />
           <div className="container-page relative py-12 sm:py-20">
             {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}

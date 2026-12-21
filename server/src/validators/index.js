@@ -128,6 +128,12 @@ export const jobApplicationSchema = z.object({
 });
 
 // Admin
+/** An image reference: a stored path or web address, never an inline Base64 image or a temporary browser (blob:) URL. */
+const imageRef = z
+  .string()
+  .trim()
+  .max(2048)
+  .refine((u) => !/^\s*(data|blob|javascript|file):/i.test(u), 'Images must be uploaded files or web links, not inline or temporary data');
 const variantInput = z.object({
   sku: z.string().trim().min(1),
   label: z.string().trim().min(1),
@@ -136,7 +142,7 @@ const variantInput = z.object({
   price: z.number().min(0).nullable().optional(),
   compareAtPrice: z.number().min(0).nullable().optional(),
   stock: z.number().int().min(0).default(0),
-  images: z.array(z.string()).optional(),
+  images: z.array(imageRef).optional(),
 });
 export const adminProductSchema = z.object({
   name: z.string().trim().min(2),
@@ -155,7 +161,7 @@ export const adminProductSchema = z.object({
   compareAtPrice: z.number().min(0).nullable().optional(),
   stock: z.number().int().min(0).optional(),
   variants: z.array(variantInput).optional(),
-  images: z.array(z.string()).optional(),
+  images: z.array(imageRef).optional(),
   details: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
   careInstructions: z.array(z.string()).optional(),
   isNewArrival: z.boolean().optional(),
