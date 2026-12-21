@@ -40,7 +40,7 @@ export function ImageGallery({ images, alt, compact = false }: { images: string[
         </div>
       )}
 
-      <div className="relative flex-1 self-start">
+      <div className="relative w-full min-w-0 flex-1 md:self-start">
         <div
           className="relative cursor-zoom-in overflow-hidden rounded-card bg-cream"
           onMouseMove={onMove}
